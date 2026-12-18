@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>R1NGLEX — YouTube</title>
   <meta name="description" content="Офіційний сайт каналу R1NGLEX: відео, соцмережі та зв'язок з автором.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +34,14 @@
 
     html {
       scroll-behavior: smooth;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
     }
 
     body {
       margin: 0;
+      padding: 0;
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
@@ -68,8 +74,6 @@
       position: relative;
       height: min(80vh, 760px);
       min-height: 460px;
-      margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-      padding-top: env(safe-area-inset-top, 0px);
       overflow: hidden;
       background: var(--bg);
     }
@@ -550,7 +554,7 @@
 
     @media (max-width: 560px) {
       .hero {
-        height: calc(60vh + env(safe-area-inset-top, 0px));
+        height: 60vh;
         min-height: 360px;
       }
 
@@ -661,11 +665,11 @@
             <h2>Про мене</h2>
           </div>
         </div>
-        <p>Привіт! Я автор каналу <strong>R1NGLEX</strong>. Знімаю відео, експериментую з контентом і люблю створювати
-          атмосферу.</p>
-        <p>Тому оформлення каналу й цього сайту змінюється разом із порами року.</p>
+        <p>Привіт, я Єгор, він же <strong>R1NGLEX</strong>. Студент, який замість нудних вечорів кодить, вивчає
+          кібербезпеку, а потім залипає в Minecraft і витрачає купу часу на монтаж та 3D-графіку. Цей сайт, як і відео,
+          роблю сам — тому й дизайн тут змінюється разом із погодою за вікном.
       </section>
-      
+
       <section class="panel reveal reveal-delay-1">
         <div class="panel-head">
           <div class="panel-title">
@@ -813,12 +817,6 @@
       root.setProperty('--glow', c.glow);
       root.setProperty('--text', c.text);
       root.setProperty('--muted', c.muted);
-
-      document.querySelector('meta[name="theme-color"]')?.remove();
-      const meta = document.createElement('meta');
-      meta.name = 'theme-color';
-      meta.content = c.bg;
-      document.head.appendChild(meta);
 
       const hero = document.getElementById('hero');
       const img = document.getElementById('hero-banner');

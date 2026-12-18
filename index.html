@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>R1NGLEX — YouTube</title>
   <meta name="description" content="Офіційний сайт каналу R1NGLEX: відео, соцмережі та зв'язок з автором.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,12 +68,16 @@
       position: relative;
       height: min(80vh, 760px);
       min-height: 460px;
+      margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
       overflow: hidden;
       background: var(--bg);
     }
 
     .hero img {
       display: block;
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -514,7 +518,7 @@
       font-size: 0.82rem;
       color: rgba(255, 255, 255, 0.5);
       opacity: 1;
-      padding: 12px 0 32px;
+      padding: 12px 0 calc(32px + env(safe-area-inset-bottom, 0px));
     }
 
     /* ---------- Responsive ---------- */
@@ -546,7 +550,7 @@
 
     @media (max-width: 560px) {
       .hero {
-        height: 60vh;
+        height: calc(60vh + env(safe-area-inset-top, 0px));
         min-height: 360px;
       }
 
@@ -657,9 +661,9 @@
             <h2>Про мене</h2>
           </div>
         </div>
-        <p>Привіт, я Єгор, він же <strong>R1NGLEX</strong>. Студент, який замість нудних вечорів кодить, вивчає
-          кібербезпеку, а потім залипає в Minecraft і витрачає купу часу на монтаж та 3D-графіку. Цей сайт, як і відео,
-          роблю сам — тому й дизайн тут змінюється разом із погодою за вікном.
+        <p>Привіт! Я автор каналу <strong>R1NGLEX</strong>. Знімаю відео, експериментую з контентом і люблю створювати
+          атмосферу.</p>
+        <p>Тому оформлення каналу й цього сайту змінюється разом із порами року.</p>
       </section>
 
       <section class="panel reveal reveal-delay-1">
